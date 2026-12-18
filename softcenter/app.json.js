@@ -1,14 +1,14 @@
 {
   "apps": [
     {
-      "build_date": "2026-12-19_01:13:42",
+      "build_date": "2026-12-19_01:18:22",
       "description": "路由器插件前台：查看 Agent 状态与控制服务，跳转 NAS 管理端",
       "home_url": "Module_opmanager.asp",
-      "md5": "093fcffdd536ea481612f1dc59b39f12",
+      "md5": "c31cfa15258a7d97943f905b6bc5b6d1",
       "name": "opmanager",
       "tar_url": "opmanager/opmanager.tar.gz",
       "title": "QWRT管理器",
-      "version": "1.3.7"
+      "version": "1.3.8"
     },
     {
       "build_date": "2017-09-11_00:04:13",

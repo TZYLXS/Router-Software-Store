@@ -33,7 +33,7 @@
 </style>
 <script type="text/javascript">
 function init() {
-    show_menu();
+    try { show_menu(); } catch (e) {}
     updateView();
     setTimeout(refreshDb, 300);
     setInterval(refreshDb, 8000);
@@ -113,6 +113,7 @@ function reload_Soft_Center() {
 </head>
 <body onload="init();">
 <div id="TopBanner"></div>
+<div id="Loading" class="popup_bg"></div>
 <iframe name="hidden_frame" id="hidden_frame" src="" width="0" height="0" frameborder="0"></iframe>
 <form method="POST" name="form" action="/applydb.cgi?p=opmanager_" target="hidden_frame">
 <input type="hidden" name="current_page" value="Module_opmanager.asp"/>
@@ -146,7 +147,7 @@ function reload_Soft_Center() {
                     <div style="float:right; width:15px; height:25px;margin-top:10px"><img id="return_btn" onclick="reload_Soft_Center();" align="right" style="cursor:pointer;position:absolute;margin-left:-30px;margin-top:-25px;" title="返回软件中心" src="/images/backprev.png" onMouseOver="this.src='/images/backprevclick.png'" onMouseOut="this.src='/images/backprev.png'" /></div>
                     <div style="margin-left:5px;margin-top:10px;margin-bottom:10px"><img src="/images/New_ui/export/line_export.png"></div>
                     <div class="formfontdesc" style="padding-top:5px;margin-top:0px;float:left;">路由器端插件前台：查看 Agent 状态、控制后台服务，并跳转到 NAS 管理端。</div>
-                    <div id="opm_version_status" style="padding-top:5px;margin-left:30px;margin-right:0px;margin-top:0px;float:left;"><i>前台版本：<% dbus_get_def("opmanager_version", "1.3.7"); %></i></div>
+                    <div id="opm_version_status" style="padding-top:5px;margin-left:30px;margin-right:0px;margin-top:0px;float:left;"><i>前台版本：<% dbus_get_def("opmanager_version", "1.3.8"); %></i></div>
                     <div style="clear:both;height:8px;"></div>
 
                     <table style="margin:10px 0px 0px 0px;" width="100%" border="1" align="center" cellpadding="4" cellspacing="0" bordercolor="#6b8fa3" class="FormTable">

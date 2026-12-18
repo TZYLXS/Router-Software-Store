@@ -53,6 +53,6 @@ softcenter/
 
 ## QWRT管理器前台插件
 
-- 商店包：`opmanager/opmanager.tar.gz`（Koolshare 梅林软件中心前台，版本 `1.3.7`）
+- 商店包：`opmanager/opmanager.tar.gz`（Koolshare 梅林软件中心前台，版本 `1.3.8`）
 - 安装后入口：软件中心 → QWRT管理器（`Module_opmanager.asp`）
 - 源码目录：`opmanager/frontend/`
