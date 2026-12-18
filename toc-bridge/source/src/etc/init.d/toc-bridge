@@ -1,0 +1,35 @@
+#!/bin/sh /etc/rc.common
+# toc-bridge: pure Lua HTTP bridge that hands out reader server config to LAN apps.
+START=95
+STOP=10
+USE_PROCD=1
+
+start_service() {
+	config_load toc_bridge
+	local enabled
+	config_get_bool enabled main enabled 1
+	[ "$enabled" = "1" ] || return 0
+	[ -x /www/toc-bridge/bridge.lua ] || return 0
+
+	mkdir -p /tmp/toc-bridge
+	procd_open_instance
+	procd_set_param command /usr/bin/lua /www/toc-bridge/bridge.lua serve
+	procd_set_param respawn 3600 5 0
+	procd_set_param file /www/toc-bridge/bridge.lua
+	procd_set_param stdout 0
+	procd_set_param stderr 0
+	procd_close_instance
+}
+
+reload_service() {
+	stop
+	start
+}
+
+stop_service() {
+	[ -x /www/toc-bridge/bridge.lua ] && :
+}
+
+service_triggers() {
+	procd_add_reload_trigger "toc_bridge"
+}

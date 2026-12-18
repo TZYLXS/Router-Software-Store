@@ -49,6 +49,7 @@ softcenter/
 
 - `opmanager/`：QWRT管理器（opmanager）源码快照与 v1.8.0 FPK 发布包，详见 `opmanager/README.md`
 - `openwrt/`：OpenWRT / QWRT 版 LuCI 商店 `luci-app-router-store` 源码、构建脚本与 ipk/apk 安装包，详见 `openwrt/README.md`
+- `toc-bridge/`：TOC Bridge 阅读配置下发桥（纯 Lua，all 架构 ipk）源码快照与 v1.0.0 发布包，详见 `toc-bridge/README.md`
 
 ## 当前插件
 
