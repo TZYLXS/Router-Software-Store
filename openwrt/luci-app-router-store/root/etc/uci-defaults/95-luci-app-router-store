@@ -1,0 +1,11 @@
+#!/bin/sh
+[ -n "$IPKG_INSTROOT" ] && exit 0
+chmod 755 /usr/libexec/rpcd/router_store 2>/dev/null
+chmod 644 /etc/config/router_store 2>/dev/null
+chmod 644 /etc/uci-defaults/95-luci-app-router-store 2>/dev/null
+chmod 644 /usr/lib/lua/luci/controller/router_store.lua 2>/dev/null
+chmod 644 /usr/lib/lua/luci/model/cbi/router_store.lua 2>/dev/null
+chmod 644 /usr/lib/lua/luci/view/router_store/status.htm 2>/dev/null
+rm -rf /tmp/luci-indexcache* /tmp/luci-modulecache/* /tmp/router_store 2>/dev/null
+[ -x /etc/init.d/rpcd ] && /etc/init.d/rpcd restart >/dev/null 2>&1
+exit 0

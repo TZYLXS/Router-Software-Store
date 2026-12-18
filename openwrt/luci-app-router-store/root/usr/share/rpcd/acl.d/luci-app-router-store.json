@@ -1,0 +1,14 @@
+{
+	"luci-app-router-store": {
+		"description": "Router软件商店：读取插件目录并配置自定义仓库地址",
+		"read": {
+			"ubus": {
+				"router_store": [ "catalog" ]
+			},
+			"uci": [ "router_store" ]
+		},
+		"write": {
+			"uci": [ "router_store" ]
+		}
+	}
+}

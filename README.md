@@ -1,13 +1,15 @@
 # Router软件商店
 
-自建 Koolshare 梅林软件中心插件仓库，供 Netgear R7000（Koolshare 改版梅林 380.70）使用。
+自建 Koolshare 梅林软件中心插件仓库，供 Netgear R7000（Koolshare 改版梅林 380.70）使用；同时提供 OpenWRT / QWRT 版 LuCI 商店（`luci-app-router-store`）。
 
 - Gitee 仓库：https://gitee.com/tzylxs/router-software-store
-- 软件中心源（main 分支原始文件）：https://gitee.com/tzylxs/router-software-store/raw/main
+- GitHub 仓库：https://github.com/TZYLXS/Router-Software-Store
+- Gitee raw 源：https://gitee.com/tzylxs/router-software-store/raw/main
+- GitHub raw 源：https://raw.githubusercontent.com/TZYLXS/Router-Software-Store/main
 - 软件中心插件清单：`softcenter/app.json.js`
 - 推送公告：`softcenter/push_message.json.js`
 
-> Gitee 仓库显示名为“Router软件商店”，仓库路径为 `router-software-store`。
+> Gitee 仓库显示名为“Router软件商店”，仓库路径为 `router-software-store`；GitHub 同名仓库为 `Router-Software-Store`。R7000 软件中心会同时探测 Gitee 与 GitHub raw 的延时，自动选择更快且可用的源同步目录、图标与安装包。
 
 ## 目录规范
 
@@ -46,6 +48,7 @@ softcenter/
 ## 项目目录
 
 - `opmanager/`：QWRT管理器（opmanager）源码快照与 v1.8.0 FPK 发布包，详见 `opmanager/README.md`
+- `openwrt/`：OpenWRT / QWRT 版 LuCI 商店 `luci-app-router-store` 源码、构建脚本与 ipk/apk 安装包，详见 `openwrt/README.md`
 
 ## 当前插件
 

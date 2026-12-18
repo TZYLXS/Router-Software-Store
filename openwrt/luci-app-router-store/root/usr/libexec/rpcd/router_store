@@ -1,0 +1,86 @@
+#!/bin/sh
+# Router软件商店 OpenWRT rpcd 后端
+# 从 UCI 读取自定义仓库地址，下载同款商店目录并缓存到 /tmp。
+
+DEFAULT_REPO="https://raw.githubusercontent.com/TZYLXS/Router-Software-Store/main"
+CACHE_DIR="/tmp/router_store"
+CACHE_FILE="$CACHE_DIR/catalog.json"
+CACHE_META="$CACHE_DIR/catalog.meta"
+CACHE_TTL=15
+
+get_repo() {
+	local url
+	url="$(uci -q get router_store.main.repo_url 2>/dev/null)"
+	[ -z "$url" ] && url="$DEFAULT_REPO"
+	printf '%s' "$url" | sed 's#/*$##'
+}
+
+fetch_url() {
+	local url
+	url="$1"
+	if command -v curl >/dev/null 2>&1; then
+		curl -fsSL --connect-timeout 5 --max-time 15 "$url" 2>/dev/null && return 0
+		curl -fsSLk --connect-timeout 5 --max-time 15 "$url" 2>/dev/null && return 0
+	fi
+	if command -v wget >/dev/null 2>&1; then
+		wget -q -O - --timeout=15 "$url" 2>/dev/null && return 0
+		wget -q --no-check-certificate -O - --timeout=15 "$url" 2>/dev/null && return 0
+	fi
+	return 1
+}
+
+case "$1" in
+list)
+	printf '%s\n' '{"catalog":{}}'
+	;;
+call)
+	method="$2"
+	case "$method" in
+	catalog)
+		repo="$(get_repo)"
+		case "$repo" in
+		http://*|https://*) ;;
+		*)
+			echo '{"ok":false,"error":"仓库地址无效，请以 http:// 或 https:// 开头"}'
+			exit 0
+			;;
+		esac
+		mkdir -p "$CACHE_DIR" 2>/dev/null
+		now="$(date +%s 2>/dev/null)"
+		[ -z "$now" ] && now=0
+		if [ -f "$CACHE_FILE" ] && [ -f "$CACHE_META" ]; then
+			meta="$(cat "$CACHE_META" 2>/dev/null)"
+			mtime="$(stat -c %Y "$CACHE_FILE" 2>/dev/null || echo 0)"
+			age=$((now - mtime))
+			if [ "$meta" = "$repo" ] && [ "$age" -ge 0 ] && [ "$age" -lt "$CACHE_TTL" ]; then
+				cat "$CACHE_FILE"
+				exit 0
+			fi
+		fi
+		tmp="$CACHE_DIR/catalog.$$.tmp"
+		if fetch_url "$repo/softcenter/app.json.js" > "$tmp" 2>/dev/null && [ -s "$tmp" ] && grep -q '"apps"' "$tmp" 2>/dev/null; then
+			:
+		elif fetch_url "$repo/app.json.js" > "$tmp" 2>/dev/null && [ -s "$tmp" ] && grep -q '"apps"' "$tmp" 2>/dev/null; then
+			:
+		else
+			rm -f "$tmp"
+			echo '{"ok":false,"error":"无法从仓库获取目录文件（softcenter/app.json.js）"}'
+			exit 0
+		fi
+		if mv "$tmp" "$CACHE_FILE" 2>/dev/null; then
+			printf '%s' "$repo" > "$CACHE_META"
+			cat "$CACHE_FILE"
+		else
+			rm -f "$tmp"
+			echo '{"ok":false,"error":"写入目录缓存失败"}'
+		fi
+		;;
+	*)
+		echo '{"ok":false,"error":"unknown method"}'
+		;;
+	esac
+	;;
+*)
+	echo '{"ok":false,"error":"usage: list | call <method>"}'
+	;;
+esac

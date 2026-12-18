@@ -1,0 +1,13 @@
+{
+	"admin/services/router-store": {
+		"title": "Router软件商店",
+		"order": 62,
+		"action": {
+			"type": "view",
+			"path": "router_store/store"
+		},
+		"depends": {
+			"acl": [ "luci-app-router-store" ]
+		}
+	}
+}
