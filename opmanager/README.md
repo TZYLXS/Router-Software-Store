@@ -33,3 +33,10 @@ SHA256：
 ```sh
 sha256sum -c SHA256SUMS
 ```
+
+## 梅林软件中心前台插件
+
+- 商店安装包：`opmanager/opmanager.tar.gz`
+- 插件名：`opmanager`；版本：`1.3.7`；入口：`Module_opmanager.asp`
+- 前台文件：`opmanager/frontend/`（`install.sh`、`uninstall.sh`、`webs/Module_opmanager.asp`、`scripts/opmanager_*.sh`、`res/icon-opmanager.png`）
+- 仅安装前台页面与控制脚本，不覆盖 `/jffs/opmanager/` 下的 Agent 程序与配置。

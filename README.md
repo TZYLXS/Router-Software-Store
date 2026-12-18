@@ -50,3 +50,9 @@ softcenter/
 ## 当前插件
 
 初始列表迁移自 Koolshare 历史仓库 `koolshare/koolshare.github.io`（`acelan_softcenter_ui` 分支）的 380 系兼容插件，并校验了 MD5。
+
+## QWRT管理器前台插件
+
+- 商店包：`opmanager/opmanager.tar.gz`（Koolshare 梅林软件中心前台，版本 `1.3.7`）
+- 安装后入口：软件中心 → QWRT管理器（`Module_opmanager.asp`）
+- 源码目录：`opmanager/frontend/`
