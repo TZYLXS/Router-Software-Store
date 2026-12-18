@@ -1,0 +1,48 @@
+# Router软件商店
+
+自建 Koolshare 梅林软件中心插件仓库，供 Netgear R7000（Koolshare 改版梅林 380.70）使用。
+
+- Gitee 仓库：https://gitee.com/tzylxs/router-software-store
+- 软件中心源（main 分支原始文件）：https://gitee.com/tzylxs/router-software-store/raw/main
+- 软件中心插件清单：`softcenter/app.json.js`
+- 推送公告：`softcenter/push_message.json.js`
+
+> Gitee 仓库显示名为“Router软件商店”，仓库路径为 `router-software-store`。
+
+## 目录规范
+
+```text
+softcenter/
+  app.json.js             # 插件目录（软件中心读取）
+  push_message.json.js    # 软件中心顶部公告
+  res/icon-<name>.png     # 未安装插件的图标
+<name>/
+  <name>.tar.gz           # 插件安装包，顶层目录必须为 <name>/install.sh
+```
+
+`app.json.js` 格式：
+
+```json
+{
+  "version": "0.0",
+  "home_url": "https://gitee.com/tzylxs/router-software-store/raw/main",
+  "apps": [
+    {
+      "name": "swap",
+      "title": "虚拟内存",
+      "description": "老板，来一斤虚拟内存~",
+      "version": "2.2",
+      "home_url": "Module_swap.asp",
+      "tar_url": "swap/swap.tar.gz",
+      "md5": "<tar.gz 的 MD5>",
+      "build_date": "2017-09-11_00:04:49"
+    }
+  ]
+}
+```
+
+`version` 设为 `0.0` 避免旧版软件中心误触发自身更新。插件包路径相对仓库根目录，安装时由软件中心拼接 `softcenter_home_url` 后下载并校验 MD5。
+
+## 当前插件
+
+初始列表迁移自 Koolshare 历史仓库 `koolshare/koolshare.github.io`（`acelan_softcenter_ui` 分支）的 380 系兼容插件，并校验了 MD5。
