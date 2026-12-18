@@ -43,6 +43,10 @@ softcenter/
 
 `version` 设为 `0.0` 避免旧版软件中心误触发自身更新。插件包路径相对仓库根目录，安装时由软件中心拼接 `softcenter_home_url` 后下载并校验 MD5。
 
+## 项目目录
+
+- `opmanager/`：QWRT管理器（opmanager）源码快照与 v1.8.0 FPK 发布包，详见 `opmanager/README.md`
+
 ## 当前插件
 
 初始列表迁移自 Koolshare 历史仓库 `koolshare/koolshare.github.io`（`acelan_softcenter_ui` 分支）的 380 系兼容插件，并校验了 MD5。

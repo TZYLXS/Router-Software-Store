@@ -1,0 +1,14 @@
+#!/bin/sh
+# 首次安装 / 首次启动兜底：确保配置权限与 ucitrack 开机自启。
+# 注意：默认不生成 Token，插件安装后保持无 Token 状态；
+# 需先在 NAS 管理端注册设备，再由管理端“一键下发 API Token”写入。
+CONF=/etc/config/openwrt_manager
+[ -f "$CONF" ] || exit 0
+chmod 600 "$CONF" 2>/dev/null
+
+if [ -z "$(uci -q get 'ucitrack.@openwrt_manager[0].init' 2>/dev/null)" ]; then
+	uci add ucitrack openwrt_manager >/dev/null 2>&1
+	uci set 'ucitrack.@openwrt_manager[-1].init'='openwrt_manager'
+	uci commit ucitrack
+fi
+exit 0
